@@ -402,3 +402,171 @@ body{
   font-size:14.5px;color:var(--tenue);line-height:1.5;
   border-left:2px solid var(--borde);padding-left:12px;margin:6px 0 18px;
 }
+
+/* ============================================================
+   Capa visual v2: portada con vida, movimiento y contornos
+   ============================================================ */
+
+/* títulos con filete dorado */
+.rotulo{position:relative;padding-left:15px}
+.rotulo::before{
+  content:'';position:absolute;left:0;top:.16em;bottom:.16em;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,#f2d69b,#c99a4d);
+  box-shadow:0 0 12px rgba(216,174,99,.5);
+}
+
+/* entrada escalonada de tarjetas */
+.vista.activa .fila-prod,
+.vista.activa .prod,
+.vista.activa .contacto,
+.vista.activa .item{
+  animation:sube .34s cubic-bezier(.22,.9,.3,1) both;
+  animation-delay:calc(var(--i, 0) * 35ms);
+}
+@keyframes sube{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+
+/* ---------- portada del día ---------- */
+.resumen-dia{
+  display:block;
+  position:relative;
+  overflow:hidden;
+  padding:22px 20px 14px;
+  border-radius:26px;
+  border:1px solid rgba(216,174,99,.45);
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(216,174,99,.22), transparent 62%),
+    linear-gradient(160deg, #12304f 0%, #08172e 72%);
+  box-shadow:0 18px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.hero-luz{
+  position:absolute;left:-20%;right:-20%;top:-55%;height:95%;
+  background:radial-gradient(closest-side, rgba(242,214,155,.3), transparent 70%);
+  filter:blur(8px);
+  animation:respira 7s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes respira{
+  0%,100%{opacity:.55;transform:translateY(0) scale(1)}
+  50%{opacity:.95;transform:translateY(8px) scale(1.04)}
+}
+.hero-sup{position:relative;display:flex;align-items:center;justify-content:space-between}
+.hero-et{font-size:13px;letter-spacing:2.6px;text-transform:uppercase;color:var(--dorado)}
+.hero-punto{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}
+.hero-punto.activo{background:var(--verde);animation:lati 2.2s infinite}
+@keyframes lati{
+  0%{box-shadow:0 0 0 0 rgba(143,208,168,.55)}
+  70%{box-shadow:0 0 0 12px rgba(143,208,168,0)}
+  100%{box-shadow:0 0 0 0 rgba(143,208,168,0)}
+}
+.hero-cifra{
+  position:relative;
+  font-family:var(--fuente-titulo);
+  font-size:46px;line-height:1.05;color:#fff;
+  margin:10px 0 8px;letter-spacing:-.5px;
+  text-shadow:0 8px 28px rgba(0,0,0,.45);
+}
+.hero-fila{
+  position:relative;display:flex;flex-wrap:wrap;gap:6px 16px;
+  font-size:14.5px;color:var(--tenue);margin-bottom:10px;
+}
+.hero-fila b{color:var(--dorado-claro);font-size:16px;font-weight:700}
+.grafico{
+  position:relative;display:flex;align-items:flex-end;gap:7px;
+  height:76px;margin-top:10px;padding-top:6px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.barra-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.barra{
+  width:100%;height:var(--alto,10%);border-radius:8px 8px 4px 4px;
+  background:linear-gradient(180deg, rgba(216,174,99,.6), rgba(216,174,99,.16));
+  transform-origin:bottom;
+  animation:crece .65s cubic-bezier(.22,.9,.3,1) both;
+}
+.barra.hoy{
+  background:linear-gradient(180deg,#f2d69b,#d8ae63);
+  box-shadow:0 0 20px rgba(216,174,99,.5);
+}
+@keyframes crece{from{transform:scaleY(.04);opacity:.25}to{transform:scaleY(1);opacity:1}}
+.barra-col span{font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--tenue)}
+
+/* ---------- medallones y barras ---------- */
+.medallon{
+  flex:none;width:46px;height:46px;border-radius:15px;
+  display:grid;place-items:center;
+  font-family:var(--fuente-titulo);font-size:17px;letter-spacing:.5px;color:#231603;
+  background:linear-gradient(160deg,#f2d69b,#c99a4d);
+  box-shadow:0 8px 18px rgba(216,174,99,.22), inset 0 1px 0 rgba(255,255,255,.65);
+}
+.prod-izq{display:flex;align-items:center;gap:13px;min-width:0}
+.barrita{
+  display:block;height:5px;border-radius:99px;background:rgba(255,255,255,.1);
+  margin-top:9px;overflow:hidden;
+}
+.barrita i{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#f2d69b,#d8ae63);
+  transition:width .55s cubic-bezier(.22,.9,.3,1);
+}
+.barrita.bajo i{background:linear-gradient(90deg,#e8b25a,#c8873a)}
+.barrita.cero i{background:linear-gradient(90deg,#e88b82,#b8504a)}
+
+/* ---------- tacto ---------- */
+.fila-prod,.prod,.contacto,.acceso,.fila-prod .medallon{
+  transition:transform .12s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.fila-prod:hover,.prod:hover,.contacto:hover{border-color:rgba(216,174,99,.45)}
+.fila-prod:active,.prod:active,.contacto:active,.acceso:active{transform:scale(.988)}
+.fila-prod:active .medallon{transform:rotate(-4deg) scale(1.04)}
+.acceso .n{text-shadow:0 6px 20px rgba(216,174,99,.35)}
+
+/* ---------- botones con brillo ---------- */
+.boton-dorado{position:relative;overflow:hidden}
+.boton-dorado::after{
+  content:'';position:absolute;top:0;left:-45%;width:35%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-18deg);
+  animation:brillo 5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes brillo{0%,72%{left:-45%}100%{left:125%}}
+
+/* ---------- pestañas ---------- */
+.pestana svg{transition:transform .18s ease}
+.pestana.activa{box-shadow:inset 0 0 0 1px rgba(216,174,99,.32), 0 8px 20px rgba(216,174,99,.12)}
+.pestana.activa svg{transform:translateY(-1px) scale(1.08)}
+
+/* ---------- formularios marcados ---------- */
+.campo label::before{
+  content:'';display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--dorado);margin-right:8px;vertical-align:middle;
+  box-shadow:0 0 8px rgba(216,174,99,.7);
+}
+.campo input,.campo select,.campo textarea{
+  border-width:1.5px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.campo input:focus,.campo select:focus,.campo textarea:focus{
+  border-color:var(--dorado);
+  box-shadow:0 0 0 4px rgba(216,174,99,.16), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* ---------- destello al cobrar ---------- */
+.destello{
+  position:fixed;inset:0;z-index:80;pointer-events:none;
+  background:radial-gradient(circle at 50% 42%, rgba(242,214,155,.4), transparent 62%);
+  animation:destella .8s ease-out forwards;
+}
+@keyframes destella{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+
+/* ---------- estado vacío ---------- */
+.vacio-ilu{text-align:center;padding:24px 10px}
+.vacio-ilu svg{width:76px;height:76px;opacity:.9;margin-bottom:8px}
+
+/* ---------- accesibilidad de movimiento ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}

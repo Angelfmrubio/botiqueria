@@ -240,19 +240,77 @@ function render() {
 
 /* ---------------- vender ---------------- */
 
+function ventasPorDia(cuantos) {
+  const out = [];
+  for (let i = cuantos - 1; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    d.setHours(0, 0, 0, 0);
+    const desde = d.getTime();
+    const hasta = desde + 86400000;
+    let monto = 0;
+    estado.movimientos.forEach(function (m) {
+      if (m.tipo === 'salida' && m.ts >= desde && m.ts < hasta) monto += numero(m.precio) * numero(m.cantidad);
+    });
+    out.push({ fecha: hoyISO(d), monto: monto, etiqueta: DIAS[d.getDay()].slice(0, 3) });
+  }
+  return out;
+}
+
+function iniciales(nombre) {
+  const partes = String(nombre || '').trim().split(/\s+/).filter(Boolean);
+  if (!partes.length) return '•';
+  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+  return (partes[0].charAt(0) + partes[1].charAt(0)).toUpperCase();
+}
+
+function contar(el, valor, fmt) {
+  if (!el) return;
+  const dur = 800;
+  const t0 = performance.now();
+  function paso(t) {
+    const p = Math.min(1, (t - t0) / dur);
+    const v = valor * (1 - Math.pow(1 - p, 3));
+    el.textContent = fmt(v);
+    if (p < 1) requestAnimationFrame(paso);
+  }
+  requestAnimationFrame(paso);
+}
+
+function barrita(p) {
+  const stock = numero(p.stock);
+  const min = numero(p.minimo) || 1;
+  const tope = Math.max(min * 3, stock, 1);
+  const pct = Math.max(2, Math.min(100, Math.round((stock / tope) * 100)));
+  const clase = stock <= 0 ? 'cero' : stock <= min ? 'bajo' : '';
+  return '<span class="barrita ' + clase + '"><i style="width:' + pct + '%"></i></span>';
+}
+
 function renderVender() {
   const t = totales('hoy');
-  document.getElementById('resumen-dia').innerHTML =
-    '<div class="col">' +
-      '<span class="chico">Vendido hoy</span>' +
-      '<span class="grande">' + esc(dinero(t.monto)) + '</span>' +
-      '<span class="nota">' + t.ventas + (t.ventas === 1 ? ' venta' : ' ventas') + ' · ' + t.unidades + ' unidades</span>' +
-    '</div>' +
-    '<div class="col col-der">' +
-      '<span class="chico">Ganancia</span>' +
-      '<span class="grande" style="font-size:26px">' + esc(dinero(t.ganancia)) + '</span>' +
-      '<span class="nota">estimada</span>' +
+  const semana = ventasPorDia(7);
+  const max = Math.max.apply(null, semana.map(function (x) { return x.monto; }).concat([1]));
+  const hoyIdx = semana.length - 1;
+  const barras = semana.map(function (x, i) {
+    const alto = Math.max(8, Math.round((x.monto / max) * 100));
+    return '<div class="barra-col">' +
+      '<div class="barra' + (i === hoyIdx ? ' hoy' : '') + '" style="--alto:' + alto + '%;animation-delay:' + (i * 70) + 'ms"></div>' +
+      '<span>' + esc(x.etiqueta) + '</span>' +
     '</div>';
+  }).join('');
+
+  document.getElementById('resumen-dia').innerHTML =
+    '<div class="hero-luz"></div>' +
+    '<div class="hero-sup"><span class="hero-et">Vendido hoy</span><span class="hero-punto' + (t.ventas ? ' activo' : '') + '"></span></div>' +
+    '<div class="hero-cifra" id="cifra-hoy">' + esc(dinero(0)) + '</div>' +
+    '<div class="hero-fila">' +
+      '<span><b>' + t.ventas + '</b> ventas</span>' +
+      '<span><b>' + t.unidades + '</b> unidades</span>' +
+      '<span><b>' + esc(dinero(t.ganancia)) + '</b> ganancia</span>' +
+    '</div>' +
+    '<div class="grafico">' + barras + '</div>';
+
+  contar(document.getElementById('cifra-hoy'), t.monto, dinero);
 
   const texto = document.getElementById('buscar-venta').value;
   const lista = estado.productos
@@ -261,19 +319,24 @@ function renderVender() {
 
   const caja = document.getElementById('lista-venta');
   if (!estado.productos.length) {
-    caja.innerHTML = '<p class="vacio">Todavía no hay productos. Empieza en Inventario o carga los datos de ejemplo desde Ajustes.</p>';
+    caja.innerHTML = '<div class="vacio-ilu">' +
+      '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 40h28c0 6-6 10-14 10s-14-4-14-10z" fill="none" stroke="#D8AE63" stroke-width="2.5"/><path d="M14 40h36" stroke="#D8AE63" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="20" r="6" fill="none" stroke="#D8AE63" stroke-width="2.5"/></svg>' +
+      '<p class="vacio">Todavía no hay productos.</p>' +
+      '<p class="pista">Empieza en Inventario o carga los datos de ejemplo desde Ajustes.</p></div>';
     return;
   }
   if (!lista.length) {
     caja.innerHTML = '<p class="vacio">Ningún producto con ese nombre.</p>';
     return;
   }
-  caja.innerHTML = lista.map(function (p) {
+  caja.innerHTML = lista.map(function (p, i) {
     const st = estadoStock(p);
-    return '<button class="fila-prod ' + (st === 'cero' ? 'sin-stock' : '') + '" data-vender="' + p.id + '">' +
+    return '<button class="fila-prod ' + (st === 'cero' ? 'sin-stock' : '') + '" style="--i:' + i + '" data-vender="' + p.id + '">' +
+      '<span class="medallon">' + esc(iniciales(p.nombre)) + '</span>' +
       '<span class="cuerpo">' +
         '<span class="nombre">' + esc(p.nombre) + '</span>' +
         '<span class="pres">' + esc(p.presentacion || '') + '</span>' +
+        barrita(p) +
       '</span>' +
       '<span class="lado">' +
         '<span class="precio">' + esc(dinero(p.precio)) + '</span>' +
@@ -364,6 +427,14 @@ function registrarSalida(prodId, cantidad, tipo) {
   p.stock = Math.max(0, numero(p.stock) - cant);
   guardar();
   render();
+  destello();
+}
+
+function destello() {
+  const d = document.createElement('div');
+  d.className = 'destello';
+  document.body.appendChild(d);
+  setTimeout(function () { d.remove(); }, 800);
 }
 
 /* ---------------- diálogo ---------------- */
@@ -481,15 +552,18 @@ function renderInventario() {
     return;
   }
 
-  caja.innerHTML = lista.map(function (p) {
+  caja.innerHTML = lista.map(function (p, i) {
     const st = estadoStock(p);
     const d = diasHasta(p.vence);
     const eq = equivalentes(p);
-    return '<article class="prod ' + (esVencido(p) ? 'vencido' : st !== 'bien' ? 'critico' : '') + '">' +
+    return '<article class="prod ' + (esVencido(p) ? 'vencido' : st !== 'bien' ? 'critico' : '') + '" style="--i:' + i + '">' +
       '<div class="prod-cabeza">' +
-        '<div>' +
-          '<h3 class="prod-nombre" data-ficha="' + p.id + '">' + esc(p.nombre) + '</h3>' +
-          '<p class="prod-pres">' + esc(p.presentacion || '') + (p.laboratorio ? ' · ' + esc(p.laboratorio) : '') + '</p>' +
+        '<div class="prod-izq">' +
+          '<span class="medallon">' + esc(iniciales(p.nombre)) + '</span>' +
+          '<div>' +
+            '<h3 class="prod-nombre" data-ficha="' + p.id + '">' + esc(p.nombre) + '</h3>' +
+            '<p class="prod-pres">' + esc(p.presentacion || '') + (p.laboratorio ? ' · ' + esc(p.laboratorio) : '') + '</p>' +
+          '</div>' +
         '</div>' +
         '<div class="prod-stock ' + (st === 'cero' ? 'cero' : st === 'bajo' ? 'bajo' : '') + '">' +
           '<strong>' + numero(p.stock) + '</strong><span>existencia</span>' +
@@ -502,6 +576,7 @@ function renderInventario() {
         (p.proveedor ? '<span>Proveedor <b>' + esc(p.proveedor) + '</b></span>' : '') +
         (p.principio ? '<span>Principio activo <b>' + esc(p.principio) + '</b></span>' : '') +
       '</div>' +
+      barrita(p) +
       '<div class="chips">' + etiquetas(p) + (eq.length ? '<span class="chip verde">' + eq.length + (eq.length === 1 ? ' equivalente' : ' equivalentes') + '</span>' : '') + '</div>' +
       '<div class="prod-acciones">' +
         '<button class="boton boton-suave" data-entrada="' + p.id + '">Entrada</button>' +
