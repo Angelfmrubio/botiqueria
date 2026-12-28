@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08172E">
+<meta name="description" content="Botiquería: inventario, vencimientos, pedidos, equivalentes y contactos para farmacias independientes. Funciona en el teléfono y sin internet.">
+<title>Botiquería — control de farmacia</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="marco">
+
+  <header class="cabecera">
+    <div class="marca">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="none" stroke="#D8AE63" stroke-width="2.5" opacity=".55"/>
+        <path d="M18 40h28c0 6-6 10-14 10s-14-4-14-10z" fill="none" stroke="#F2D69B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 40h36" stroke="#F2D69B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M40 16a7 7 0 0 0-9.9 0l-9.1 9.1a7 7 0 0 0 9.9 9.9l9.1-9.1a7 7 0 0 0 0-9.9z" fill="none" stroke="#D8AE63" stroke-width="3"/>
+        <path d="M27 21.5l11.5 11.5" stroke="#D8AE63" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="marca-texto">
+        <h1 id="nombre-farmacia">Botiquería</h1>
+        <p id="fecha-hoy">—</p>
+      </div>
+    </div>
+    <button class="boton-icono" id="btn-ajustes" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <main id="principal">
+
+    <!-- VENDER -->
+    <section id="vista-vender" class="vista activa" aria-label="Vender">
+      <div class="tarjeta resumen-dia" id="resumen-dia"></div>
+      <div class="buscador">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.4 4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="buscar-venta" type="search" placeholder="Buscar producto o principio activo" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div id="lista-venta" class="lista-productos"></div>
+    </section>
+
+    <!-- INVENTARIO -->
+    <section id="vista-inventario" class="vista" aria-label="Inventario">
+      <div class="fila-titulo">
+        <h2 class="rotulo">Inventario</h2>
+        <button class="boton boton-suave boton-pequeno" id="btn-toma">Toma física</button>
+      </div>
+
+      <div class="accesos" id="accesos-inv"></div>
+
+      <div class="buscador">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.4 4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="buscar-inv" type="search" placeholder="Buscar en el inventario" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="filtros" id="filtros-inv"></div>
+      <div id="lista-inv"></div>
+      <button class="boton boton-dorado ancho" id="btn-nuevo-prod" style="margin-top:8px">
+        <span class="mas">+</span> Nuevo producto
+      </button>
+    </section>
+
+    <!-- CONTACTOS -->
+    <section id="vista-contactos" class="vista" aria-label="Contactos">
+      <h2 class="rotulo">Contactos</h2>
+      <p class="ayuda">Médicos, visitadores y droguerías, a mano para pedir y consultar.</p>
+      <div class="filtros" id="filtros-contactos"></div>
+      <div id="lista-contactos"></div>
+      <button class="boton boton-dorado ancho" id="btn-nuevo-contacto" style="margin-top:8px">
+        <span class="mas">+</span> Nuevo contacto
+      </button>
+    </section>
+
+    <!-- LEGAL -->
+    <section id="vista-legal" class="vista" aria-label="Legal y permisos">
+      <h2 class="rotulo">Legal y permisos</h2>
+      <p class="ayuda">Lo que una farmacia debe tener al día, con su fecha de vencimiento y aviso.</p>
+      <div id="legal"></div>
+    </section>
+
+    <!-- REPORTE -->
+    <section id="vista-reporte" class="vista" aria-label="Reporte">
+      <div class="fila-titulo">
+        <h2 class="rotulo">Reporte</h2>
+        <div class="segmento" id="segmento-reporte">
+          <button class="seg activo" data-periodo="hoy">Hoy</button>
+          <button class="seg" data-periodo="semana">7 días</button>
+        </div>
+      </div>
+      <div id="reporte"></div>
+    </section>
+
+  </main>
+
+  <nav class="pestanas" aria-label="Secciones">
+    <button class="pestana activa" data-vista="vender">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 8.2h14.8l-1.2 11.2a1.8 1.8 0 0 1-1.8 1.6H7.6a1.8 1.8 0 0 1-1.8-1.6L4.6 8.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.8 8.2V6.6a3.2 3.2 0 0 1 6.4 0v1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Vender</span>
+    </button>
+    <button class="pestana" data-vista="inventario">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="4.6" width="17.2" height="5.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.8 9.8h14.4v8.2a1.6 1.6 0 0 1-1.6 1.6H6.4a1.6 1.6 0 0 1-1.6-1.6V9.8z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9.6 13.4h4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Inventario</span>
+    </button>
+    <button class="pestana" data-vista="contactos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.8 20.2c0-3.6 3.2-6.2 7.2-6.2s7.2 2.6 7.2 6.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Contactos</span>
+    </button>
+    <button class="pestana" data-vista="legal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.6h8.4l4.8 4.8v11.4a1.6 1.6 0 0 1-1.6 1.6H6.4a1.6 1.6 0 0 1-1.6-1.6V5.2a1.6 1.6 0 0 1 1.6-1.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M14.6 3.8v4.8h4.8M8.6 13.4h7M8.6 16.6h4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Legal</span>
+    </button>
+    <button class="pestana" data-vista="reporte">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 19.6h15.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><rect x="5.6" y="11" width="3.4" height="8.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="10.3" y="6.6" width="3.4" height="13" rx="1" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="15" y="9" width="3.4" height="10.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+      <span>Reporte</span>
+    </button>
+  </nav>
+
+</div>
+
+<dialog id="dialogo" class="dialogo">
+  <form method="dialog" id="form-dialogo"></form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
