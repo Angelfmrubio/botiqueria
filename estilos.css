@@ -580,3 +580,35 @@ body{
 @media (max-width:400px){.prod-nombre{font-size:19px}.fila-prod .nombre{font-size:17px}}
 
 #aviso-flotante{pointer-events:none !important}
+
+/* ---------- turnos ---------- */
+.pestanas{grid-template-columns:repeat(6,1fr);gap:1px;padding-left:6px;padding-right:6px}
+.pestana{font-size:10.5px;letter-spacing:0;padding:8px 0}
+.pestana svg{width:22px;height:22px}
+.pestana span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+.turno-hoy{border-color:rgba(216,174,99,.4)}
+.turno-fila{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--borde-suave)}
+.turno-fila:last-child{border-bottom:0;padding-bottom:2px}
+.turno-tag{flex:none;width:74px;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dorado)}
+.turno-nombres{flex:1;min-width:0}
+.turno-nombres .quien{display:block;font-size:16.5px;font-weight:600}
+.turno-nombres .resp{display:block;font-size:13.5px;color:var(--tenue);margin-top:1px}
+.turno-hora{display:block;font-size:13px;color:var(--tenue);margin-top:3px}
+.turno-vacio{display:block;font-size:15.5px;color:var(--tenue);font-style:italic}
+.turno-fila.guardia{
+  margin-top:10px;padding:12px;border-radius:16px;border:1px solid var(--borde);
+  background:linear-gradient(90deg, rgba(216,174,99,.16), rgba(216,174,99,.02));
+}
+.turno-fila.guardia .turno-tag{color:var(--dorado-claro)}
+.turno-fila .boton{min-height:50px;font-size:15px;padding:8px 14px;border-radius:14px}
+
+.dia{padding:16px 18px}
+.dia-cabeza{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dia-nombre{font-family:var(--fuente-titulo);font-size:19px;color:#fff}
+.dia-fecha{font-size:13.5px;color:var(--tenue);margin-left:6px}
+.dia-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dia-chip{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--borde-suave);color:var(--tenue)}
+.dia-chip b{color:var(--dorado-claro);font-weight:600}
+.dia-chip.guardia{border-color:rgba(216,174,99,.55);background:rgba(216,174,99,.1)}
+.persona-resp{font-size:15px;color:var(--tenue);margin:10px 0 0}

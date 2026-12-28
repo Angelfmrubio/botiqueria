@@ -15,7 +15,9 @@ function estadoVacio() {
     productos: [],
     movimientos: [],
     contactos: [],
-    permisos: []
+    permisos: [],
+    personas: [],
+    turnos: []
   };
 }
 
@@ -32,6 +34,8 @@ function cargar() {
       e.movimientos = e.movimientos || [];
       e.contactos = e.contactos || [];
       e.permisos = e.permisos || [];
+      e.personas = e.personas || [];
+      e.turnos = e.turnos || [];
       return e;
     }
   } catch (err) { /* sin almacenamiento */ }
@@ -235,6 +239,7 @@ function render() {
   document.getElementById('fecha-hoy').textContent = mayus(DIAS[n.getDay()]) + ', ' + n.getDate() + ' de ' + MESES[n.getMonth()];
   renderVender();
   renderInventario();
+  renderTurnos();
   renderContactos();
   renderLegal();
   renderReporte();
@@ -1530,29 +1535,39 @@ function cargarDemo() {
   estado = estadoVacio();
   estado.ajustes = guardadas;
 
+  // nombre, presentación, principio activo, laboratorio, proveedor,
+  // precio, costo, existencia, mínimo, días para vencer, lote, nota
   const datos = [
-    ['Acetaminofén 500 mg', '20 tabletas', 'Acetaminofén', 'Genomma', 'Droguería La Fe', 1.2, 0.7, 26, 10, 240],
-    ['Ibuprofeno 400 mg', '20 tabletas', 'Ibuprofeno', 'Genomma', 'Droguería La Fe', 1.8, 1.1, 18, 8, 180],
-    ['Ibuprofeno 600 mg', '20 tabletas', 'Ibuprofeno', 'Saval', 'Distribuidora Mérida', 2.2, 1.4, 8, 5, 200],
-    ['Amoxicilina 500 mg', '12 cápsulas', 'Amoxicilina', 'Saval', 'Distribuidora Mérida', 3.5, 2.4, 9, 6, 120],
-    ['Amoxicilina 500 mg (genérico)', '12 cápsulas', 'Amoxicilina', 'Genven', 'Droguería La Fe', 2.6, 1.6, 15, 6, 150],
-    ['Loratadina 10 mg', '10 tabletas', 'Loratadina', 'Saval', 'Distribuidora Mérida', 1.5, 0.9, 12, 6, 60],
-    ['Omeprazol 20 mg', '14 cápsulas', 'Omeprazol', 'Genomma', 'Droguería La Fe', 2.4, 1.5, 7, 8, 45],
-    ['Omeprazol 20 mg (genérico)', '14 cápsulas', 'Omeprazol', 'Genven', 'Droguería La Fe', 1.9, 1.1, 10, 8, 60],
-    ['Metformina 850 mg', '30 tabletas', 'Metformina', 'Leti', 'Droguería Rubio', 3.2, 2.1, 14, 6, 300],
-    ['Losartán 50 mg', '30 tabletas', 'Losartán potásico', 'Leti', 'Droguería Rubio', 3.6, 2.3, 4, 10, 210],
-    ['Enalapril 10 mg', '30 tabletas', 'Enalapril', 'Leti', 'Droguería Rubio', 2.8, 1.8, 11, 5, 150],
-    ['Enalapril 20 mg', '30 tabletas', 'Enalapril', 'Leti', 'Droguería Rubio', 3.1, 2.0, 7, 5, 180],
-    ['Salbutamol inhalador 100 mcg', '1 inhalador', 'Salbutamol', 'GSK', 'Distribuidora Mérida', 4.9, 3.4, 3, 4, 90],
-    ['Suero oral', '1 sobre', 'Sales de rehidratación', 'Casa del Médico', 'Droguería La Fe', 0.8, 0.4, 2, 12, 18],
-    ['Alcohol 70%', '500 ml', 'Alcohol etílico', 'Casa del Médico', 'Droguería La Fe', 2.1, 1.2, 9, 4, 420],
-    ['Gasas estériles 10x10', 'paquete x 10', 'Gasa estéril', 'Casa del Médico', 'Droguería La Fe', 1.4, 0.8, 16, 6, 500],
-    ['Curitas', 'caja x 20', 'Apósito adhesivo', 'Casa del Médico', 'Droguería La Fe', 1.1, 0.6, 22, 8, 600],
-    ['Jeringa 5 ml', 'unidad', 'Jeringa desechable', 'Becton', 'Distribuidora Mérida', 0.35, 0.18, 48, 20, 700],
-    ['Guantes de examen', 'caja x 100', 'Guante de látex', 'Casa del Médico', 'Distribuidora Mérida', 6.5, 4.6, 1, 3, 480],
-    ['Vitamina C 500 mg', '30 tabletas', 'Ácido ascórbico', 'Genomma', 'Droguería La Fe', 2.6, 1.6, 0, 6, 75],
-    ['Diclofenac gel 1%', '60 g', 'Diclofenaco', 'Saval', 'Distribuidora Mérida', 3.9, 2.6, 6, 4, 40],
-    ['Termómetro digital', 'unidad', 'Termómetro', 'Omron', 'Casa del Médico', 5.5, 3.9, 5, 2, 900]
+    ['Atamel 500 mg', '20 tabletas', 'Acetaminofén', 'Tecnoquímicas', 'Droguería La Fe', 1.80, 1.05, 24, 10, 260, 'AT-4471', ''],
+    ['Atamel Forte 1 g', '20 tabletas', 'Acetaminofén', 'Tecnoquímicas', 'Droguería La Fe', 2.60, 1.60, 12, 8, 190, 'AT-5120', ''],
+    ['Advil 400 mg', '10 cápsulas', 'Ibuprofeno', 'Pfizer', 'Distribuidora Mérida', 3.20, 2.00, 9, 6, 210, 'AD-3390', ''],
+    ['Ibuprofeno 400 mg (genérico)', '20 tabletas', 'Ibuprofeno', 'La Sante', 'Droguería La Fe', 1.70, 0.95, 18, 8, 150, 'IB-7781', 'Genérico de Advil'],
+    ['Amoxidal 500 mg', '12 cápsulas', 'Amoxicilina', 'Roemmers', 'Distribuidora Mérida', 5.40, 3.60, 7, 6, 120, 'AM-2204', ''],
+    ['Amoxicilina 500 mg (genérico)', '12 cápsulas', 'Amoxicilina', 'Genven', 'Droguería La Fe', 3.90, 2.40, 14, 6, 140, 'AM-8830', 'Genérico de Amoxidal'],
+    ['Clarityne 10 mg', '10 tabletas', 'Loratadina', 'Bayer', 'Distribuidora Mérida', 4.10, 2.70, 6, 5, 60, 'CL-1102', ''],
+    ['Loratadina 10 mg (genérico)', '10 tabletas', 'Loratadina', 'La Sante', 'Droguería La Fe', 1.60, 0.85, 15, 6, 240, 'LO-6612', 'Genérico de Clarityne'],
+    ['Losec 20 mg', '14 cápsulas', 'Omeprazol', 'AstraZeneca', 'Distribuidora Mérida', 6.80, 4.60, 4, 6, 40, 'LO-9043', ''],
+    ['Omeprazol 20 mg (genérico)', '14 cápsulas', 'Omeprazol', 'La Sante', 'Droguería La Fe', 2.20, 1.25, 11, 8, 55, 'OM-3320', 'Genérico de Losec'],
+    ['Cozaar 50 mg', '30 tabletas', 'Losartán potásico', 'MSD', 'Droguería Rubio', 9.20, 6.10, 3, 6, 210, 'CZ-5567', ''],
+    ['Losartán 50 mg (genérico)', '30 tabletas', 'Losartán potásico', 'Genven', 'Droguería Rubio', 3.40, 2.00, 9, 10, 180, 'LS-7719', 'Genérico de Cozaar'],
+    ['Renitec 10 mg', '30 tabletas', 'Enalapril', 'MSD', 'Droguería Rubio', 7.40, 4.90, 5, 4, 150, 'RN-2288', ''],
+    ['Enalapril 10 mg (genérico)', '30 tabletas', 'Enalapril', 'La Sante', 'Droguería Rubio', 2.60, 1.55, 12, 5, 200, 'EN-4405', 'Genérico de Renitec'],
+    ['Glucophage 850 mg', '30 tabletas', 'Metformina', 'Merck', 'Droguería Rubio', 6.20, 4.10, 8, 5, 300, 'GL-6610', ''],
+    ['Metformina 850 mg (genérico)', '30 tabletas', 'Metformina', 'Genven', 'Droguería Rubio', 3.10, 1.90, 10, 6, 260, 'ME-9911', 'Genérico de Glucophage'],
+    ['Ventolin inhalador 100 mcg', '1 inhalador', 'Salbutamol', 'GSK', 'Distribuidora Mérida', 7.90, 5.40, 2, 4, 90, 'VE-3321', ''],
+    ['Voltaren Emulgel 1%', '60 g', 'Diclofenaco', 'Novartis', 'Distribuidora Mérida', 8.90, 6.00, 5, 3, 420, 'VO-1187', ''],
+    ['Pedialyte 45 mEq', '500 ml', 'Sales de rehidratación', 'Abbott', 'Droguería La Fe', 3.80, 2.40, 1, 6, 25, 'PE-4432', ''],
+    ['Cebion 500 mg', '30 tabletas', 'Ácido ascórbico', 'Merck', 'Droguería La Fe', 4.30, 2.80, 7, 4, 330, 'CE-8874', ''],
+    ['Buscapina 10 mg', '20 grageas', 'Hioscina butilbromuro', 'Boehringer', 'Distribuidora Mérida', 5.60, 3.70, 6, 4, 240, 'BU-2210', ''],
+    ['Tramadol 50 mg', '10 cápsulas', 'Tramadol', 'Genven', 'Droguería Rubio', 3.90, 2.30, 4, 4, 18, 'TR-6650', 'Controlado: anotar en el libro de recetas'],
+    ['Insulina glargina 100 UI/ml', '1 lapicero', 'Insulina glargina', 'Sanofi', 'Distribuidora Mérida', 24.50, 18.00, 2, 2, 180, 'IN-7702', 'Mantener en nevera (2-8 °C)'],
+    ['Alcohol etílico 70%', '500 ml', 'Alcohol', 'Casa del Médico', 'Droguería La Fe', 2.40, 1.30, 10, 4, 480, 'AL-5503', ''],
+    ['Alcohol en gel 70%', '250 ml', 'Alcohol', 'Casa del Médico', 'Droguería La Fe', 2.10, 1.10, 12, 6, 380, 'AG-5511', ''],
+    ['Gasas estériles 10x10', 'paquete x 10', 'Gasa estéril', 'Casa del Médico', 'Droguería La Fe', 1.60, 0.90, 18, 6, 520, 'GA-1120', ''],
+    ['Curitas Band-Aid', 'caja x 20', 'Apósito adhesivo', 'Johnson & Johnson', 'Droguería La Fe', 1.35, 0.75, 20, 8, 600, 'CU-3345', ''],
+    ['Jeringa 5 ml', 'unidad', 'Jeringa desechable', 'Becton Dickinson', 'Distribuidora Mérida', 0.45, 0.22, 40, 20, 700, 'JE-9912', ''],
+    ['Guantes de examen', 'caja x 100', 'Guante de nitrilo', 'Casa del Médico', 'Distribuidora Mérida', 7.20, 5.00, 1, 3, 460, 'GU-6612', ''],
+    ['Termómetro digital', 'unidad', 'Termómetro', 'Omron', 'Casa del Médico', 9.90, 7.20, 4, 2, 900, 'TE-2234', '']
   ];
 
   datos.forEach(function (d, i) {
@@ -1560,17 +1575,15 @@ function cargarDemo() {
       id: 'demo' + i,
       nombre: d[0], presentacion: d[1], principio: d[2], laboratorio: d[3], proveedor: d[4],
       precio: d[5], costo: d[6], stock: d[7], minimo: d[8],
-      vence: sumarDias(d[9]), lote: 'L' + (1000 + i * 7),
+      vence: sumarDias(d[9]), lote: d[10], nota: d[11],
       creado: Date.now() - 200 * 86400000
     });
   });
 
-  estado.productos[13].vence = sumarDias(-8);
-  estado.productos[20].vence = sumarDias(12);
-  estado.productos[6].vence = sumarDias(25);
-  estado.productos[12].vence = sumarDias(55);
-  estado.productos[3].equivalente = 'Genérico: Amoxicilina Genven';
-  estado.productos[4].equivalente = 'Genérico de Amoxidal';
+  // dos vencidos y uno por vencer muy pronto
+  estado.productos[20].vence = sumarDias(-12);
+  estado.productos[19].vence = sumarDias(-4);
+  estado.productos[21].vence = sumarDias(9);
 
   function venta(indice, cantidad, haceDias, haceMinutos) {
     const p = estado.productos[indice];
@@ -1578,29 +1591,53 @@ function cargarDemo() {
     estado.movimientos.push({ id: 'mv' + indice + '-' + haceDias + '-' + (haceMinutos || 0), tipo: 'salida', prodId: p.id, cantidad: cantidad, precio: p.precio, ts: ts });
   }
 
-  venta(0, 2, 0, 40);
-  venta(1, 1, 0, 120);
-  venta(5, 1, 0, 200);
-  venta(15, 2, 0, 260);
-  venta(17, 3, 0, 300);
-  venta(0, 1, 0, 330);
-  venta(3, 2, 3, 60);
-  venta(8, 1, 5, 90);
-  venta(9, 2, 9, 30);
-  venta(10, 1, 14, 45);
-  venta(14, 1, 22, 20);
-  venta(16, 3, 40, 10);
-  venta(1, 1, 70, 25);
+  venta(0, 2, 0, 35);
+  venta(2, 1, 0, 95);
+  venta(7, 1, 0, 150);
+  venta(26, 3, 0, 210);
+  venta(24, 2, 0, 265);
+  venta(0, 1, 0, 320);
+  venta(4, 1, 0, 380);
+  venta(3, 2, 1, 60);
+  venta(6, 1, 2, 120);
+  venta(10, 1, 3, 45);
+  venta(12, 1, 4, 80);
+  venta(17, 1, 6, 30);
+  venta(15, 2, 9, 25);
+  venta(25, 3, 12, 15);
+  venta(1, 1, 18, 40);
+  venta(13, 1, 30, 20);
+  venta(22, 1, 45, 10);
 
-  estado.movimientos.push({ id: 'ent1', tipo: 'entrada', prodId: 'demo0', cantidad: 30, precio: 0.7, ts: Date.now() - 6 * 86400000 });
-  estado.movimientos.push({ id: 'aj1', tipo: 'ajuste', prodId: 'demo15', cantidad: -2, precio: 1.4, nota: 'toma física', ts: Date.now() - 2 * 86400000 });
+  estado.movimientos.push({ id: 'ent1', tipo: 'entrada', prodId: 'demo0', cantidad: 30, precio: 1.05, ts: Date.now() - 6 * 86400000 });
+  estado.movimientos.push({ id: 'ent2', tipo: 'entrada', prodId: 'demo5', cantidad: 12, precio: 2.40, ts: Date.now() - 4 * 86400000 });
+  estado.movimientos.push({ id: 'aj1', tipo: 'ajuste', prodId: 'demo26', cantidad: -2, precio: 1.60, nota: 'toma física', ts: Date.now() - 2 * 86400000 });
+  estado.movimientos.push({ id: 'baja1', tipo: 'baja', prodId: 'demo20', cantidad: 3, precio: 5.60, nota: 'vencido', ts: Date.now() - 5 * 86400000 });
+
+  estado.personas = [
+    { id: 'pe0', nombre: 'Lcda. Carmen Rangel', cargo: 'Farmacéutico regente', responsabilidad: 'Dirección técnica, recetas y control de vencimientos', telefono: '0414-0000000' },
+    { id: 'pe1', nombre: 'José Gregorio Méndez', cargo: 'Auxiliar de farmacia', responsabilidad: 'Mostrador y reposición de estantería', telefono: '0416-0000000' },
+    { id: 'pe2', nombre: 'Yeraldine Contreras', cargo: 'Auxiliar de farmacia', responsabilidad: 'Pedidos a droguerías y cadena de frío', telefono: '0424-0000000' },
+    { id: 'pe3', nombre: 'Luis Peñaloza', cargo: 'Cajero', responsabilidad: 'Caja y reporte del día', telefono: '0412-0000000' }
+  ];
+
+  estado.turnos = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() + i);
+    const iso = hoyISO(d);
+    estado.turnos.push({ id: 'tu-m' + i, fecha: iso, turno: 'manana', personaId: 'pe' + (i % 3) });
+    estado.turnos.push({ id: 'tu-t' + i, fecha: iso, turno: 'tarde', personaId: 'pe' + ((i + 1) % 3) });
+    if (i % 2 === 0) estado.turnos.push({ id: 'tu-n' + i, fecha: iso, turno: 'noche', personaId: 'pe3' });
+    estado.turnos.push({ id: 'tu-g' + i, fecha: iso, turno: 'guardia', personaId: 'pe' + ((i + 2) % 3) });
+  }
 
   estado.contactos = [
     { id: 'ct1', nombre: 'Dra. Yajaira Pérez', tipo: 'medico', detalle: 'Medicina general', telefono: '0414-0000000', nota: 'Consultorio al lado de la farmacia' },
-    { id: 'ct2', nombre: 'Dr. Ramón Uzcátegui', tipo: 'medico', detalle: 'Cardiología', telefono: '0416-0000000', nota: '' },
+    { id: 'ct2', nombre: 'Dr. Ramón Uzcátegui', tipo: 'medico', detalle: 'Cardiología', telefono: '0416-0000000', nota: 'Formula Cozaar y Renitec' },
     { id: 'ct3', nombre: 'Lcda. Marisol Chacón', tipo: 'medico', detalle: 'Nutrición', telefono: '0424-0000000', nota: 'Pide fórmulas y suplementos' },
-    { id: 'ct4', nombre: 'Jesús Rangel', tipo: 'visitador', detalle: 'Saval', telefono: '0412-0000000', nota: 'Visita los martes' },
-    { id: 'ct5', nombre: 'Andreína Gómez', tipo: 'visitador', detalle: 'Genomma', telefono: '0414-0000000', nota: 'Deja pedidos los jueves' },
+    { id: 'ct4', nombre: 'Jesús Rangel', tipo: 'visitador', detalle: 'Roemmers', telefono: '0412-0000000', nota: 'Visita los martes' },
+    { id: 'ct5', nombre: 'Andreína Gómez', tipo: 'visitador', detalle: 'Genven', telefono: '0414-0000000', nota: 'Deja pedidos los jueves' },
     { id: 'ct6', nombre: 'Droguería La Fe', tipo: 'drogueria', detalle: 'Rubio, Táchira', telefono: '0276-0000000', nota: 'Pedidos hasta las 4 de la tarde' },
     { id: 'ct7', nombre: 'Distribuidora Mérida', tipo: 'drogueria', detalle: 'Mérida', telefono: '0274-0000000', nota: 'Despacha en 48 horas' },
     { id: 'ct8', nombre: 'Droguería Rubio', tipo: 'drogueria', detalle: 'Rubio', telefono: '0276-0000000', nota: '' }
@@ -1671,3 +1708,232 @@ function iniciar() {
 }
 
 document.addEventListener('DOMContentLoaded', iniciar);
+
+/* ---------------- turnos y guardias ---------------- */
+
+const TURNOS = [
+  { k: 'manana', t: 'Mañana', h: '7:00 a. m. – 1:00 p. m.' },
+  { k: 'tarde', t: 'Tarde', h: '1:00 p. m. – 7:00 p. m.' },
+  { k: 'noche', t: 'Noche', h: '7:00 p. m. – 7:00 a. m.' },
+  { k: 'guardia', t: 'Guardia', h: 'Fuera de horario y emergencias' }
+];
+
+function persona(id) {
+  return (estado.personas || []).find(function (p) { return p.id === id; }) || null;
+}
+
+function asignados(fecha, turno) {
+  return (estado.turnos || [])
+    .filter(function (t) { return t.fecha === fecha && t.turno === turno; })
+    .map(function (t) { return persona(t.personaId); })
+    .filter(Boolean);
+}
+
+function nombreCorto(nombre) {
+  const partes = String(nombre || '').trim().split(/\s+/);
+  if (partes.length <= 2) return partes.join(' ');
+  return partes.slice(-2).join(' ');
+}
+
+function renderTurnos() {
+  const caja = document.getElementById('turnos');
+  if (!caja) return;
+  const hoy = hoyISO();
+  const n = new Date();
+
+  let html = '';
+  html += '<div class="tarjeta turno-hoy">' +
+    '<div class="hero-sup"><span class="hero-et">Hoy</span><span class="hero-et" style="opacity:.65">' + esc(mayus(DIAS[n.getDay()]) + ' ' + n.getDate() + ' de ' + MESES[n.getMonth()]) + '</span></div>';
+
+  TURNOS.forEach(function (t) {
+    const gente = asignados(hoy, t.k);
+    const esGuardia = t.k === 'guardia';
+    html += '<div class="turno-fila' + (esGuardia ? ' guardia' : '') + '">' +
+      '<span class="turno-tag">' + t.t + '</span>' +
+      '<span class="turno-nombres">' +
+        (gente.length
+          ? gente.map(function (p) {
+              return '<span class="quien">' + esc(p.nombre) + '</span>' +
+                (p.responsabilidad ? '<span class="resp">' + esc(p.responsabilidad) + '</span>' : '');
+            }).join('')
+          : '<span class="turno-vacio">sin asignar</span>') +
+        '<span class="turno-hora">' + esc(t.h) + '</span>' +
+      '</span>' +
+      (esGuardia && gente.length && gente[0].telefono
+        ? '<button class="boton boton-dorado boton-pequeno" data-avisar="' + gente[0].id + '">Avisar</button>'
+        : '') +
+    '</div>';
+  });
+  html += '</div>';
+
+  html += '<div class="fila-titulo"><h2 class="rotulo" style="font-size:19px">La semana</h2>' +
+    '<span class="cuenta" style="color:var(--tenue);font-size:14px">7 días</span></div>';
+
+  for (let i = 0; i < 7; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() + i);
+    const iso = hoyISO(d);
+    const chips = TURNOS.map(function (t) {
+      const gente = asignados(iso, t.k);
+      if (!gente.length) return '';
+      return '<span class="dia-chip' + (t.k === 'guardia' ? ' guardia' : '') + '">' + t.t + ': <b>' +
+        gente.map(function (p) { return esc(nombreCorto(p.nombre)); }).join(', ') + '</b></span>';
+    }).join('');
+    html += '<div class="tarjeta dia" style="--i:' + i + '">' +
+      '<div class="dia-cabeza">' +
+        '<div><span class="dia-nombre">' + (i === 0 ? 'Hoy' : mayus(DIAS[d.getDay()])) + '</span>' +
+        '<span class="dia-fecha">' + d.getDate() + ' de ' + MESES[d.getMonth()] + '</span></div>' +
+        '<button class="boton boton-suave boton-pequeno" data-dia="' + iso + '">Editar</button>' +
+      '</div>' +
+      '<div class="dia-chips">' + (chips || '<span class="dia-chip">sin turnos asignados</span>') + '</div>' +
+    '</div>';
+  }
+
+  html += '<div class="fila-titulo"><h2 class="rotulo" style="font-size:19px">El equipo</h2>' +
+    '<button class="boton boton-suave boton-pequeno" id="btn-nueva-persona">Agregar</button></div>';
+
+  if (!(estado.personas || []).length) {
+    html += '<p class="vacio">Agrega a la gente de la farmacia para armar los turnos.</p>';
+  } else {
+    html += estado.personas.map(function (p) {
+      return '<article class="contacto">' +
+        '<div class="contacto-cabeza">' +
+          '<div>' +
+            '<h3 class="prod-nombre" data-persona="' + p.id + '">' + esc(p.nombre) + '</h3>' +
+            '<p class="prod-pres">' + esc(p.cargo || '') + '</p>' +
+          '</div>' +
+          '<span class="medallon">' + esc(iniciales(p.nombre)) + '</span>' +
+        '</div>' +
+        (p.responsabilidad ? '<p class="persona-resp">' + esc(p.responsabilidad) + '</p>' : '') +
+        (p.telefono ? '<p class="contacto-tel">' + esc(p.telefono) + '</p>' : '') +
+        '<div class="contacto-acciones">' +
+          (p.telefono ? '<a class="boton boton-suave" href="tel:' + esc(soloDigitos(p.telefono)) + '">Llamar</a>' : '') +
+          (p.telefono ? '<a class="boton boton-suave" href="' + esc(enlaceWhatsApp(p.telefono, '')) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  caja.innerHTML = html;
+
+  caja.querySelectorAll('[data-avisar]').forEach(function (b) {
+    b.addEventListener('click', function () { avisarGuardia(b.dataset.avisar); });
+  });
+  caja.querySelectorAll('[data-dia]').forEach(function (b) {
+    b.addEventListener('click', function () { abrirDia(b.dataset.dia); });
+  });
+  caja.querySelectorAll('[data-persona]').forEach(function (b) {
+    b.addEventListener('click', function () { abrirFormPersona(b.dataset.persona); });
+  });
+  const nueva = document.getElementById('btn-nueva-persona');
+  if (nueva) nueva.addEventListener('click', function () { abrirFormPersona(null); });
+}
+
+function avisarGuardia(personaId) {
+  const p = persona(personaId);
+  if (!p || !p.telefono) { aviso('Ese contacto no tiene teléfono'); return; }
+  const texto = 'Hola ' + p.nombre + ', hoy ' + fechaLarga(hoyISO()) + ' estás de guardia en ' +
+    (estado.ajustes.farmacia || 'la farmacia') + '. ' + (p.responsabilidad || '') +
+    ' Cualquier cosa, avísame.';
+  window.open(enlaceWhatsApp(p.telefono, texto), '_blank');
+}
+
+function abrirDia(iso) {
+  if (!(estado.personas || []).length) {
+    aviso('Primero agrega al equipo');
+    return;
+  }
+  const d = aFecha(iso);
+  const opciones = function (turno) {
+    const actual = (estado.turnos || []).find(function (t) { return t.fecha === iso && t.turno === turno; });
+    return '<option value="">— sin asignar —</option>' +
+      estado.personas.map(function (p) {
+        return '<option value="' + p.id + '"' + (actual && actual.personaId === p.id ? ' selected' : '') + '>' + esc(p.nombre) + '</option>';
+      }).join('');
+  };
+
+  const html =
+    '<div class="form">' +
+      '<h2>' + esc(mayus(DIAS[d.getDay()]) + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]) + '</h2>' +
+      '<p class="sub">Quién trabaja cada turno y quién queda de guardia.</p>' +
+      TURNOS.map(function (t) {
+        return '<div class="campo"><label for="d-' + t.k + '">' + t.t + ' · ' + esc(t.h) + '</label>' +
+          '<select id="d-' + t.k + '">' + opciones(t.k) + '</select></div>';
+      }).join('') +
+      '<div class="form-acciones">' +
+        '<button type="button" class="boton boton-dorado" id="d-guardar">Guardar turnos</button>' +
+        '<button type="button" class="boton boton-linea" id="d-cerrar">Cancelar</button>' +
+      '</div>' +
+    '</div>';
+
+  abrirForm(html, function () {
+    document.getElementById('d-cerrar').addEventListener('click', cerrarForm);
+    document.getElementById('d-guardar').addEventListener('click', function () {
+      estado.turnos = (estado.turnos || []).filter(function (t) { return t.fecha !== iso; });
+      TURNOS.forEach(function (t) {
+        const id = document.getElementById('d-' + t.k).value;
+        if (id) estado.turnos.push({ id: uid(), fecha: iso, turno: t.k, personaId: id });
+      });
+      guardar(); render(); cerrarForm();
+      aviso('Turnos guardados');
+    });
+  });
+}
+
+function abrirFormPersona(id) {
+  const p = id ? persona(id) : null;
+  const cargos = ['Farmacéutico regente', 'Farmacéutico', 'Auxiliar de farmacia', 'Cajero', 'Vigilante', 'Otro'];
+  const html =
+    '<div class="form">' +
+      '<h2>' + (p ? 'Editar persona' : 'Nueva persona') + '</h2>' +
+      '<p class="sub">Quién es y de qué responde en la farmacia.</p>' +
+      '<div id="error-persona"></div>' +
+      '<div class="campo"><label for="q-nombre">Nombre</label>' +
+        '<input id="q-nombre" type="text" autocomplete="off" value="' + esc(p ? p.nombre : '') + '" placeholder="Lcda. Carmen Rangel"></div>' +
+      '<div class="campo"><label for="q-cargo">Cargo</label>' +
+        '<select id="q-cargo">' + cargos.map(function (c) {
+          return '<option value="' + esc(c) + '"' + (p && p.cargo === c ? ' selected' : '') + '>' + esc(c) + '</option>';
+        }).join('') + '</select></div>' +
+      '<div class="campo"><label for="q-resp">Responsabilidad</label>' +
+        '<input id="q-resp" type="text" autocomplete="off" value="' + esc(p ? (p.responsabilidad || '') : '') + '" placeholder="Control de vencimientos y pedidos"></div>' +
+      '<div class="campo"><label for="q-tel">Teléfono</label>' +
+        '<input id="q-tel" type="tel" inputmode="tel" autocomplete="off" value="' + esc(p ? (p.telefono || '') : '') + '" placeholder="0414-1234567"></div>' +
+      '<div class="form-acciones">' +
+        '<button type="button" class="boton boton-dorado" id="q-guardar">Guardar</button>' +
+        '<button type="button" class="boton boton-linea" id="q-cerrar">Cancelar</button>' +
+        (p ? '<button type="button" class="boton boton-peligro" id="q-borrar">Borrar del equipo</button>' : '') +
+      '</div>' +
+    '</div>';
+
+  abrirForm(html, function () {
+    document.getElementById('q-cerrar').addEventListener('click', cerrarForm);
+    if (p) {
+      document.getElementById('q-borrar').addEventListener('click', function () {
+        confirmar('¿Sacar a ' + p.nombre + ' del equipo?', 'Se borran también sus turnos asignados.', 'Sí, sacar', function () {
+          estado.personas = estado.personas.filter(function (x) { return x.id !== p.id; });
+          estado.turnos = (estado.turnos || []).filter(function (t) { return t.personaId !== p.id; });
+          guardar(); render(); aviso('Sacado del equipo');
+        });
+      });
+    }
+    document.getElementById('q-guardar').addEventListener('click', function () {
+      const nombre = document.getElementById('q-nombre').value.trim();
+      if (!nombre) {
+        document.getElementById('error-persona').innerHTML = '<p class="error">Escribe el nombre.</p>';
+        document.getElementById('q-nombre').focus();
+        return;
+      }
+      const datos = {
+        nombre: nombre,
+        cargo: document.getElementById('q-cargo').value,
+        responsabilidad: document.getElementById('q-resp').value.trim(),
+        telefono: document.getElementById('q-tel').value.trim()
+      };
+      estado.personas = estado.personas || [];
+      if (p) Object.assign(p, datos);
+      else { datos.id = uid(); estado.personas.push(datos); }
+      guardar(); render(); cerrarForm();
+      aviso(p ? 'Guardado' : 'Agregado: ' + datos.nombre);
+    });
+  });
+}

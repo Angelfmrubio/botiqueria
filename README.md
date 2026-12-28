@@ -10,6 +10,7 @@ Aplicación web para una farmacia independiente que todavía lleva todo en un cu
 - **Pedidos y vencidos en la misma pantalla del inventario**: lista de lo que hay que pedir por proveedor con cantidad sugerida y costo estimado, y los vencidos con baja por pérdida.
 - **Contactos**: médicos, visitadores médicos y droguerías, con llamada y WhatsApp a un toque.
 - **Reporte**: vendido, unidades, ganancia estimada, pérdidas por vencimiento, más vendido y movimientos del día. Se puede copiar como texto.
+- **Turnos y guardias**: el día de un vistazo (mañana, tarde, noche y guardia), la semana completa con quién trabaja cada turno, el equipo con su cargo y su responsabilidad, y un botón para avisarle por WhatsApp al que queda de guardia.
 - **Legal y permisos**: los permisos de la farmacia con su fecha de vencimiento y aviso automático (Contraloría Sanitaria estadal, RIF, sistema homologado, máquina fiscal, SICM, director farmacéutico).
 
 ## Lo que NO hace
@@ -19,7 +20,7 @@ Aplicación web para una farmacia independiente que todavía lleva todo en un cu
 ## Cómo se usa
 
 1. Abrir la dirección en el navegador del teléfono.
-2. Ajustes → **Cargar datos de ejemplo** para verla con una farmacia de muestra (22 productos, ventas, vencimientos, contactos y permisos).
+2. Ajustes → **Cargar datos de ejemplo** para verla con una farmacia de muestra (30 medicamentos con nombre comercial y genérico, lotes, vencimientos y precios, ventas, turnos, contactos y permisos).
 3. Ajustes → **Borrar todo** y cargar el inventario real, o importar una copia.
 4. En el navegador, "Agregar a la pantalla de inicio" para que quede como aplicación.
 
