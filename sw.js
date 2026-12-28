@@ -1,6 +1,6 @@
 /* La Botiquería — service worker: funciona sin conexión */
 
-const CACHE = 'botiqueria-v1';
+const CACHE = 'botiqueria-v2';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -37,24 +37,18 @@ self.addEventListener('fetch', function (ev) {
   const url = new URL(peticion.url);
   if (url.origin !== self.location.origin) return;
 
+  // Primero la red (para tener siempre la última versión), y si no hay,
+  // lo guardado en el teléfono.
   ev.respondWith(
-    caches.match(peticion, { ignoreSearch: true }).then(function (guardado) {
-      if (guardado) {
-        fetch(peticion).then(function (red) {
-          if (red && red.status === 200) {
-            caches.open(CACHE).then(function (c) { c.put(peticion, red.clone()); });
-          }
-        }).catch(function () {});
-        return guardado;
+    fetch(peticion).then(function (red) {
+      if (red && red.status === 200) {
+        const copia = red.clone();
+        caches.open(CACHE).then(function (c) { c.put(peticion, copia); });
       }
-      return fetch(peticion).then(function (red) {
-        if (red && red.status === 200) {
-          const copia = red.clone();
-          caches.open(CACHE).then(function (c) { c.put(peticion, copia); });
-        }
-        return red;
-      }).catch(function () {
-        return caches.match('./index.html');
+      return red;
+    }).catch(function () {
+      return caches.match(peticion, { ignoreSearch: true }).then(function (guardado) {
+        return guardado || caches.match('./index.html');
       });
     })
   );
