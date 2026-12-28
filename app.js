@@ -44,6 +44,8 @@ function guardar() {
 
 /* ---------------- utilidades ---------------- */
 
+function mayus(t) { return String(t || '').charAt(0).toUpperCase() + String(t || '').slice(1); }
+
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
 function hoyISO(d) {
@@ -230,7 +232,7 @@ function irA(vista) {
 function render() {
   document.getElementById('nombre-farmacia').textContent = estado.ajustes.farmacia || 'Botiquería';
   const n = new Date();
-  document.getElementById('fecha-hoy').textContent = DIAS[n.getDay()] + ', ' + n.getDate() + ' de ' + MESES[n.getMonth()];
+  document.getElementById('fecha-hoy').textContent = mayus(DIAS[n.getDay()]) + ', ' + n.getDate() + ' de ' + MESES[n.getMonth()];
   renderVender();
   renderInventario();
   renderContactos();
@@ -1657,7 +1659,7 @@ function iniciar() {
   setInterval(function () {
     if (!dialogo.open) {
       const n = new Date();
-      document.getElementById('fecha-hoy').textContent = DIAS[n.getDay()] + ', ' + n.getDate() + ' de ' + MESES[n.getMonth()];
+      document.getElementById('fecha-hoy').textContent = mayus(DIAS[n.getDay()]) + ', ' + n.getDate() + ' de ' + MESES[n.getMonth()];
     }
   }, 60000);
 

@@ -570,3 +570,11 @@ body{
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
+
+/* ---------- ajustes finos ---------- */
+.marca-texto p{text-transform:none}
+.fila-prod .nombre{font-size:17.5px;line-height:1.22}
+.chip{white-space:nowrap}
+#aviso-flotante{top:calc(80px + env(safe-area-inset-top)) !important}
+.prod-nombre{font-size:20px}
+@media (max-width:400px){.prod-nombre{font-size:19px}.fila-prod .nombre{font-size:17px}}
