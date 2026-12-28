@@ -344,7 +344,8 @@ function renderPortada() {
   const max = Math.max.apply(null, semana.map(function (x) { return x.monto; }).concat([1]));
   document.getElementById('portada-ritmo').innerHTML = semana.map(function (x, i) {
     const alto = Math.max(8, Math.round((x.monto / max) * 100));
-    return '<span class="rb' + (i === semana.length - 1 ? ' hoy' : '') + '" style="--h:' + alto + '%;animation-delay:' + (i * 60) + 'ms"></span>';
+    return '<span class="rb-col"><span class="rb' + (i === semana.length - 1 ? ' hoy' : '') + '" style="--h:' + alto + '%;animation-delay:' + (i * 60) + 'ms"></span>' +
+      '<span class="rb-l">' + esc(semana[i].etiqueta.charAt(0)) + '</span></span>';
   }).join('');
 
   const irVender = document.getElementById('acc-vender');
