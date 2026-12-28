@@ -812,7 +812,7 @@ body[data-vista="vender"] .marca-texto{display:none}
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
 .yanten-filete{display:flex;justify-content:center;margin:4px 0 10px}
-.yanten-filete svg{width:108px;height:14px}
+.yanten-filete svg{width:134px;height:16px}
 .yanten-sub{
   position:relative;font-family:var(--fuente-titulo);font-size:22px;letter-spacing:7px;
   color:#e6c68c;margin:0;
