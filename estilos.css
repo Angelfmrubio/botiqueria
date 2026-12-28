@@ -578,3 +578,5 @@ body{
 #aviso-flotante{top:calc(80px + env(safe-area-inset-top)) !important}
 .prod-nombre{font-size:20px}
 @media (max-width:400px){.prod-nombre{font-size:19px}.fila-prod .nombre{font-size:17px}}
+
+#aviso-flotante{pointer-events:none !important}

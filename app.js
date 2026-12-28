@@ -205,7 +205,7 @@ function aviso(texto) {
   if (!caja) {
     caja = document.createElement('div');
     caja.id = 'aviso-flotante';
-    caja.style.cssText = 'position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;max-width:540px;width:calc(100vw - 36px);padding:15px 20px;border-radius:18px;background:linear-gradient(180deg,#e8c483,#d8ae63);color:#231603;font-weight:600;font-size:16.5px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:opacity .25s ease;opacity:0';
+    caja.style.cssText = 'position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;max-width:540px;width:calc(100vw - 36px);padding:15px 20px;border-radius:18px;background:linear-gradient(180deg,#e8c483,#d8ae63);color:#231603;font-weight:600;font-size:16.5px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:opacity .25s ease;opacity:0;pointer-events:none';
     document.body.appendChild(caja);
   }
   caja.textContent = texto;
