@@ -724,3 +724,75 @@ button.prod-nombre:active{color:var(--dorado-claro)}
 .portada-ritmo .rb-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
 .portada-ritmo .rb-l{font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--tenue);opacity:.8}
 .portada-ritmo{height:44px;gap:5px}
+
+/* ============================================================
+   Cubierta: la portada de la botica
+   ============================================================ */
+body[data-vista="vender"] .marca-texto{display:none}
+
+.cubierta{
+  position:relative;overflow:hidden;text-align:center;
+  margin:0 0 16px;padding:18px 18px 22px;border-radius:30px;
+  border:1px solid rgba(216,174,99,.4);
+  background:
+    radial-gradient(130% 90% at 50% -18%, rgba(216,174,99,.26), transparent 62%),
+    radial-gradient(100% 80% at 50% 120%, rgba(18,48,85,.9), transparent 62%),
+    linear-gradient(170deg, #13314f 0%, #08172e 66%);
+  box-shadow:0 24px 54px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.cubierta::after{
+  content:'';position:absolute;inset:0;border-radius:30px;pointer-events:none;
+  box-shadow:inset 0 0 70px rgba(0,0,0,.38);
+}
+.cubierta-luz{
+  position:absolute;left:-25%;top:-55%;width:150%;height:115%;
+  background:radial-gradient(closest-side, rgba(242,214,155,.3), transparent 70%);
+  filter:blur(12px);animation:respira 10s ease-in-out infinite;pointer-events:none;
+}
+.emblema{
+  position:relative;width:228px;max-width:74%;height:auto;margin:4px auto 10px;display:block;
+  filter:drop-shadow(0 14px 34px rgba(216,174,99,.22));
+}
+.emblema .frasco rect,.emblema .frasco circle{
+  fill:rgba(216,174,99,.13);stroke:url(#oroE);stroke-width:1.7;
+  animation:enciende 6.5s ease-in-out infinite;animation-delay:var(--d,0s);
+}
+.emblema .pilon{animation:flota 7s ease-in-out infinite;transform-origin:139px 178px}
+.emblema .destello-arte{opacity:.28;animation:titila 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+
+.cubierta-marca{
+  position:relative;margin:0;font-size:11.5px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--dorado);opacity:.95;
+}
+.cubierta-nombre{
+  position:relative;font-family:var(--fuente-titulo);font-size:34px;line-height:1.1;
+  margin:8px 0 8px;letter-spacing:.4px;
+  background:linear-gradient(180deg,#ffffff 0%,#f4dcae 58%,#d8ae63 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.cubierta-fecha{
+  position:relative;margin:0;font-size:14.5px;letter-spacing:1.2px;color:var(--tenue);
+  text-transform:capitalize;
+}
+.cubierta-fecha::before,.cubierta-fecha::after{
+  content:'';display:inline-block;width:26px;height:1px;background:rgba(216,174,99,.55);
+  vertical-align:middle;margin:0 10px;
+}
+.cubierta-frase{
+  position:relative;margin:14px 0 0;font-family:var(--fuente-titulo);font-style:italic;
+  font-size:16px;color:rgba(183,196,216,.95);
+}
+
+/* resumen del día, debajo de la portada */
+.resumen-dia{
+  display:flex;align-items:stretch;justify-content:space-between;gap:10px;
+  padding:16px 18px;border-radius:20px;
+  border:1px solid var(--borde-suave);
+  background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+  box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.resumen-dia .dato{flex:1;min-width:0}
+.resumen-dia .dato + .dato{border-left:1px solid rgba(255,255,255,.09);padding-left:12px}
+.resumen-dia .et{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dorado)}
+.resumen-dia .va{display:block;font-family:var(--fuente-titulo);font-size:22px;color:#fff;margin-top:4px;line-height:1.1}
+.resumen-dia .su{display:block;font-size:12px;color:var(--tenue);margin-top:2px}

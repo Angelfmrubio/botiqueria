@@ -224,6 +224,7 @@ let filtroInv = 'todo';
 let periodoReporte = 'hoy';
 
 function irA(vista) {
+  document.body.dataset.vista = vista;
   document.querySelectorAll('.vista').forEach(function (s) {
     s.classList.toggle('activa', s.id === 'vista-' + vista);
   });
@@ -295,19 +296,33 @@ function barrita(p) {
 
 function renderPortada() {
   const t = totales('hoy');
-  const semana = ventasPorDia(7);
-  const mejor = Math.max.apply(null, semana.map(function (x) { return x.monto; }).concat([0]));
-  const pct = mejor > 0 ? Math.min(1, t.monto / mejor) : 0;
-  const h = new Date().getHours();
+  const n = new Date();
+  const ayer = new Date();
+  ayer.setDate(ayer.getDate() - 1);
+  ayer.setHours(0, 0, 0, 0);
+  let montoAyer = 0;
+  estado.movimientos.forEach(function (m) {
+    if (m.tipo === 'salida' && m.ts >= ayer.getTime() && m.ts < ayer.getTime() + 86400000) {
+      montoAyer += numero(m.precio) * numero(m.cantidad);
+    }
+  });
 
-  document.getElementById('saludo').textContent = h < 12 ? 'Buenos días,' : h < 19 ? 'Buenas tardes,' : 'Buenas noches,';
   document.getElementById('portada-nombre').textContent = estado.ajustes.farmacia || 'Mi farmacia';
+  document.getElementById('cubierta-fecha').textContent =
+    mayus(DIAS[n.getDay()]) + ', ' + n.getDate() + ' de ' + MESES[n.getMonth()];
+
+  document.getElementById('resumen-dia').innerHTML =
+    '<div class="dato"><span class="et">Vendido hoy</span>' +
+      '<span class="va" id="cifra-hoy">' + esc(dinero(0)) + '</span>' +
+      '<span class="su">' + t.ventas + (t.ventas === 1 ? ' venta' : ' ventas') + ' · ' + t.unidades + ' u.</span></div>' +
+    '<div class="dato"><span class="et">Ganancia</span>' +
+      '<span class="va">' + esc(dinero(t.ganancia)) + '</span>' +
+      '<span class="su">estimada</span></div>' +
+    '<div class="dato"><span class="et">Ayer</span>' +
+      '<span class="va">' + esc(dinero(montoAyer)) + '</span>' +
+      '<span class="su">para comparar</span></div>';
 
   contar(document.getElementById('cifra-hoy'), t.monto, dinero);
-
-  const arco = document.getElementById('anillo-arco');
-  if (arco) arco.style.strokeDashoffset = String(Math.round(327 * (1 - pct)));
-  document.getElementById('anillo-sub').textContent = mejor > 0 ? 'Mejor día: ' + dinero(mejor) : 'Primer día';
 
   const vencidos = estado.productos.filter(function (p) { return numero(p.stock) > 0 && esVencido(p); }).length;
   const porVencer = estado.productos.filter(function (p) { return numero(p.stock) > 0 && esPorVencer(p); }).length;
@@ -339,13 +354,6 @@ function renderPortada() {
   document.getElementById('portada-accesos').innerHTML = accesos.map(function (a) {
     return '<button class="acceso-g" id="' + a.id + '" type="button">' + a.icono +
       '<span><span class="t">' + esc(a.t) + '</span><span class="n">' + esc(a.n) + '</span></span></button>';
-  }).join('');
-
-  const max = Math.max.apply(null, semana.map(function (x) { return x.monto; }).concat([1]));
-  document.getElementById('portada-ritmo').innerHTML = semana.map(function (x, i) {
-    const alto = Math.max(8, Math.round((x.monto / max) * 100));
-    return '<span class="rb-col"><span class="rb' + (i === semana.length - 1 ? ' hoy' : '') + '" style="--h:' + alto + '%;animation-delay:' + (i * 60) + 'ms"></span>' +
-      '<span class="rb-l">' + esc(semana[i].etiqueta.charAt(0)) + '</span></span>';
   }).join('');
 
   const irVender = document.getElementById('acc-vender');
@@ -1699,6 +1707,7 @@ function cargarDemo() {
 /* ---------------- arranque ---------------- */
 
 function iniciar() {
+  document.body.dataset.vista = 'vender';
   render();
 
   document.querySelectorAll('.pestana').forEach(function (b) {
