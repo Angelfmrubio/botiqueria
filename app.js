@@ -568,7 +568,7 @@ function renderInventario() {
         '<div class="prod-izq">' +
           '<span class="medallon">' + esc(iniciales(p.nombre)) + '</span>' +
           '<div>' +
-            '<h3 class="prod-nombre" data-ficha="' + p.id + '">' + esc(p.nombre) + '</h3>' +
+            '<button type="button" class="prod-nombre" data-ficha="' + p.id + '">' + esc(p.nombre) + '</button>' +
             '<p class="prod-pres">' + esc(p.presentacion || '') + (p.laboratorio ? ' · ' + esc(p.laboratorio) : '') + '</p>' +
           '</div>' +
         '</div>' +
@@ -1070,7 +1070,7 @@ function renderContactos() {
     return '<article class="contacto">' +
       '<div class="contacto-cabeza">' +
         '<div>' +
-          '<h3 class="prod-nombre" data-cedit="' + c.id + '">' + esc(c.nombre) + '</h3>' +
+          '<button type="button" class="prod-nombre" data-cedit="' + c.id + '">' + esc(c.nombre) + '</button>' +
           '<p class="prod-pres">' + esc(tipo.t) + (c.detalle ? ' · ' + esc(c.detalle) : '') + '</p>' +
         '</div>' +
         '<span class="chip">' + esc(tipo.t) + '</span>' +
@@ -1323,7 +1323,7 @@ function renderLegal() {
         else if (est === 'sinfecha') chip = '<span class="chip">sin fecha</span>';
         return '<article class="prod ' + (est === 'vencido' ? 'vencido' : est === 'porvencer' ? 'critico' : '') + '">' +
           '<div class="prod-cabeza"><div>' +
-            '<h3 class="prod-nombre" data-permiso="' + p.id + '">' + esc(p.nombre) + '</h3>' +
+            '<button type="button" class="prod-nombre" data-permiso="' + p.id + '">' + esc(p.nombre) + '</button>' +
             '<p class="prod-pres">' + esc(p.ente || '') + '</p>' +
           '</div></div>' +
           (p.detalle ? '<p class="prod-pres" style="margin-top:8px">' + esc(p.detalle) + '</p>' : '') +
@@ -1799,7 +1799,7 @@ function renderTurnos() {
       return '<article class="contacto">' +
         '<div class="contacto-cabeza">' +
           '<div>' +
-            '<h3 class="prod-nombre" data-persona="' + p.id + '">' + esc(p.nombre) + '</h3>' +
+            '<button type="button" class="prod-nombre" data-persona="' + p.id + '">' + esc(p.nombre) + '</button>' +
             '<p class="prod-pres">' + esc(p.cargo || '') + '</p>' +
           '</div>' +
           '<span class="medallon">' + esc(iniciales(p.nombre)) + '</span>' +
