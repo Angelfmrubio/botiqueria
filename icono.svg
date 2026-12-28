@@ -1,20 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="fondo" cx="50%" cy="18%" r="85%">
-      <stop offset="0%" stop-color="#123055"/>
+    <radialGradient id="fondo" cx="50%" cy="18%" r="88%">
+      <stop offset="0%" stop-color="#153659"/>
+      <stop offset="60%" stop-color="#0a1b31"/>
       <stop offset="100%" stop-color="#06111f"/>
     </radialGradient>
-    <linearGradient id="oro" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f2d69b"/>
-      <stop offset="100%" stop-color="#d8ae63"/>
+    <linearGradient id="oro" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#fbeccb"/>
+      <stop offset="45%" stop-color="#e0ba78"/>
+      <stop offset="100%" stop-color="#a97c33"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#fondo)"/>
-  <circle cx="256" cy="256" r="196" fill="none" stroke="#d8ae63" stroke-width="10" opacity="0.45"/>
-  <path d="M120 320h272c0 58-58 98-136 98s-136-40-136-98z" fill="none" stroke="url(#oro)" stroke-width="26" stroke-linejoin="round"/>
-  <path d="M96 320h320" stroke="url(#oro)" stroke-width="26" stroke-linecap="round"/>
-  <g transform="rotate(45 256 190)">
-    <rect x="182" y="146" width="148" height="88" rx="44" fill="none" stroke="url(#oro)" stroke-width="26"/>
-    <path d="M256 146v88" stroke="url(#oro)" stroke-width="26"/>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#d8ae63" stroke-width="4" opacity=".4"/>
+  <circle cx="256" cy="256" r="174" fill="none" stroke="#e0ba78" stroke-width="9" opacity=".85"/>
+
+  <g stroke="url(#oro)" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M226 318c-13-31-10-65 9-89"/>
+    <path d="M233 260c-21-5-34-20-36-41 21 4 34 19 36 41z" fill="rgba(216,174,99,.12)"/>
+    <path d="M229 288c21-13 41-13 56-4-17 17-39 19-56 4z" fill="rgba(216,174,99,.12)"/>
   </g>
+
+  <path d="M156 300h200c0 47-43 79-100 79s-100-32-100-79z" fill="rgba(216,174,99,.08)" stroke="url(#oro)" stroke-width="12"/>
+  <ellipse cx="256" cy="386" rx="46" ry="10" fill="none" stroke="url(#oro)" stroke-width="9"/>
+
+  <g transform="rotate(36 316 268)">
+    <rect x="268" y="244" width="116" height="52" rx="26" fill="rgba(216,174,99,.14)" stroke="url(#oro)" stroke-width="11"/>
+    <path d="M326 244v52" stroke="url(#oro)" stroke-width="11"/>
+  </g>
+
+  <path d="M140 300h232" stroke="url(#oro)" stroke-width="15" stroke-linecap="round"/>
 </svg>

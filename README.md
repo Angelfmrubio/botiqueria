@@ -1,6 +1,6 @@
-# Botiquería — control de farmacia
+# Yanten — tu farmacia
 
-Aplicación web para una farmacia independiente que todavía lleva todo en un cuaderno. Se abre en el teléfono, no hay que instalar nada y funciona sin internet una vez cargada.
+Aplicación web (Yanten) para una farmacia independiente que todavía lleva todo en un cuaderno. Se abre en el teléfono, no hay que instalar nada y funciona sin internet una vez cargada.
 
 ## Qué hace
 
@@ -15,7 +15,7 @@ Aplicación web para una farmacia independiente que todavía lleva todo en un cu
 
 ## Lo que NO hace
 
-**No factura ni emite documentos fiscales.** En Venezuela la facturación solo puede salir de un sistema homologado por el SENIAT (Providencia SNAT/2024/000121, Gaceta 43.032 del 19-dic-2024) y de la máquina fiscal. Las farmacias además reportan los medicamentos controlados al SICM. Botiquería es control interno: inventario, pedidos, vencimientos, equivalentes, contactos y reporte de gestión.
+**No factura ni emite documentos fiscales.** En Venezuela la facturación solo puede salir de un sistema homologado por el SENIAT (Providencia SNAT/2024/000121, Gaceta 43.032 del 19-dic-2024) y de la máquina fiscal. Las farmacias además reportan los medicamentos controlados al SICM. Yanten es control interno: inventario, pedidos, vencimientos, equivalentes, contactos y reporte de gestión.
 
 ## Cómo se usa
 

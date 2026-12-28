@@ -798,3 +798,45 @@ body[data-vista="vender"] .marca-texto{display:none}
 
 /* emblema: mortero un poco más ancho y pistilo con cuerpo */
 .emblema .pilon rect{fill:rgba(216,174,99,.16)}
+
+/* ============================================================
+   Identidad Yanten
+   ============================================================ */
+.cubierta-marco{position:absolute;inset:9px;border:1px solid rgba(216,174,99,.18);border-radius:24px;pointer-events:none}
+.emblema{width:252px;max-width:78%;margin:8px auto 2px;filter:drop-shadow(0 16px 36px rgba(216,174,99,.2))}
+.yanten{
+  position:relative;
+  font-family:var(--fuente-titulo);
+  font-size:56px;line-height:1;margin:4px 0 2px;letter-spacing:.5px;
+  background:linear-gradient(180deg,#fff7e2 0%,#f0d29a 44%,#c99a4d 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.yanten-filete{display:flex;justify-content:center;margin:4px 0 10px}
+.yanten-filete svg{width:108px;height:14px}
+.yanten-sub{
+  position:relative;font-family:var(--fuente-titulo);font-size:22px;letter-spacing:7px;
+  color:#e6c68c;margin:0;
+}
+.yanten-lema{
+  position:relative;margin:16px 0 0;font-size:10.5px;letter-spacing:3.2px;
+  text-transform:uppercase;color:rgba(230,198,140,.78);
+}
+.yanten-iconos{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 2px}
+.yi{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:72px}
+.yi svg{width:30px;height:30px}
+.yi span{font-size:9px;letter-spacing:1.7px;text-transform:uppercase;color:rgba(230,198,140,.85)}
+.yi-sep{width:1px;height:34px;background:linear-gradient(180deg,transparent,rgba(216,174,99,.5),transparent)}
+.yanten-cierre{
+  position:relative;margin:18px 0 8px;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(183,196,216,.72);display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.yanten-cierre::before,.yanten-cierre::after{content:'';width:34px;height:1px;background:rgba(216,174,99,.38)}
+.cubierta .cubierta-fecha{
+  font-size:11.5px;letter-spacing:2.2px;text-transform:uppercase;color:rgba(183,196,216,.6);
+}
+.cubierta .cubierta-fecha::before,.cubierta .cubierta-fecha::after{display:none}
+@media (max-width:400px){
+  .yanten{font-size:48px}
+  .emblema{width:228px}
+  .yanten-sub{font-size:19px;letter-spacing:6px}
+}

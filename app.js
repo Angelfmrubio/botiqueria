@@ -11,7 +11,7 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 
 function estadoVacio() {
   return {
-    ajustes: { farmacia: 'Mi farmacia', moneda: 'USD', diasVencimiento: 90, diasRotacion: 60 },
+    ajustes: { farmacia: 'Yanten', moneda: 'USD', diasVencimiento: 90, diasRotacion: 60 },
     productos: [],
     movimientos: [],
     contactos: [],
@@ -30,6 +30,7 @@ function cargar() {
       const e = JSON.parse(crudo);
       const base = estadoVacio();
       e.ajustes = Object.assign(base.ajustes, e.ajustes || {});
+      if (!e.ajustes.farmacia || e.ajustes.farmacia === 'Mi farmacia') e.ajustes.farmacia = 'Yanten';
       e.productos = e.productos || [];
       e.movimientos = e.movimientos || [];
       e.contactos = e.contactos || [];
@@ -235,7 +236,7 @@ function irA(vista) {
 }
 
 function render() {
-  document.getElementById('nombre-farmacia').textContent = estado.ajustes.farmacia || 'Botiquería';
+  document.getElementById('nombre-farmacia').textContent = estado.ajustes.farmacia || 'Yanten';
   const n = new Date();
   document.getElementById('fecha-hoy').textContent = mayus(DIAS[n.getDay()]) + ', ' + n.getDate() + ' de ' + MESES[n.getMonth()];
   renderVender();
@@ -307,7 +308,7 @@ function renderPortada() {
     }
   });
 
-  document.getElementById('portada-nombre').textContent = estado.ajustes.farmacia || 'Mi farmacia';
+  document.getElementById('portada-nombre').textContent = estado.ajustes.farmacia || 'Yanten';
   document.getElementById('cubierta-fecha').textContent =
     mayus(DIAS[n.getDay()]) + ', ' + n.getDate() + ' de ' + MESES[n.getMonth()];
 
@@ -1505,7 +1506,7 @@ function abrirAjustes() {
     document.getElementById('a-cerrar').addEventListener('click', cerrarForm);
 
     document.getElementById('a-guardar').addEventListener('click', function () {
-      estado.ajustes.farmacia = document.getElementById('a-farmacia').value.trim() || 'Mi farmacia';
+      estado.ajustes.farmacia = document.getElementById('a-farmacia').value.trim() || 'Yanten';
       estado.ajustes.moneda = document.getElementById('a-moneda').value;
       estado.ajustes.diasVencimiento = numero(document.getElementById('a-venc').value) || 90;
       estado.ajustes.diasRotacion = numero(document.getElementById('a-rot').value) || 60;
