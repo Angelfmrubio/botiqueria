@@ -1,6 +1,6 @@
 /* La Botiquería — service worker: funciona sin conexión */
 
-const CACHE = 'botiqueria-v9';
+const CACHE = 'botiqueria-v10';
 const ARCHIVOS = [
   './',
   './index.html',
