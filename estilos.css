@@ -772,7 +772,6 @@ body[data-vista="vender"] .marca-texto{display:none}
 }
 .cubierta-fecha{
   position:relative;margin:0;font-size:14.5px;letter-spacing:1.2px;color:var(--tenue);
-  text-transform:capitalize;
 }
 .cubierta-fecha::before,.cubierta-fecha::after{
   content:'';display:inline-block;width:26px;height:1px;background:rgba(216,174,99,.55);
@@ -796,3 +795,6 @@ body[data-vista="vender"] .marca-texto{display:none}
 .resumen-dia .et{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dorado)}
 .resumen-dia .va{display:block;font-family:var(--fuente-titulo);font-size:22px;color:#fff;margin-top:4px;line-height:1.1}
 .resumen-dia .su{display:block;font-size:12px;color:var(--tenue);margin-top:2px}
+
+/* emblema: mortero un poco más ancho y pistilo con cuerpo */
+.emblema .pilon rect{fill:rgba(216,174,99,.16)}
