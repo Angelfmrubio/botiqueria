@@ -620,3 +620,92 @@ button.prod-nombre{
 }
 button.prod-nombre:active{color:var(--dorado-claro)}
 @media (max-width:400px){button.prod-nombre{font-size:19px}}
+
+/* ============================================================
+   Portada de entrada: la farmacia viva
+   ============================================================ */
+.portada{
+  position:relative;overflow:hidden;margin-bottom:16px;padding:20px 18px 16px;
+  border-radius:28px;border:1px solid rgba(216,174,99,.42);
+  background:
+    radial-gradient(120% 90% at 88% -10%, rgba(216,174,99,.22), transparent 62%),
+    radial-gradient(90% 70% at 0% 100%, rgba(18,48,85,.9), transparent 60%),
+    linear-gradient(165deg, #12304f 0%, #08172e 68%);
+  box-shadow:0 22px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.portada-luz{
+  position:absolute;left:-30%;top:-60%;width:160%;height:120%;
+  background:radial-gradient(closest-side, rgba(242,214,155,.26), transparent 70%);
+  filter:blur(10px);animation:respira 9s ease-in-out infinite;pointer-events:none;
+}
+.portada-arte{position:absolute;right:-16px;top:-4px;width:152px;height:auto;opacity:.95;pointer-events:none}
+.portada-arte .frasco rect,.portada-arte .frasco circle{
+  fill:rgba(216,174,99,.14);stroke:url(#oroTrazo);stroke-width:1.6;opacity:.4;
+  animation:enciende 6s ease-in-out infinite;animation-delay:var(--d,0s);
+}
+@keyframes enciende{0%,100%{opacity:.35}50%{opacity:1}}
+.portada-arte .pilon{animation:flota 6s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-2deg)}}
+.portada-arte .destello-arte{opacity:.3;animation:titila 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes titila{0%,100%{opacity:.2}50%{opacity:.95}}
+
+.saludo{position:relative;margin:0;font-size:14px;letter-spacing:1.8px;text-transform:uppercase;color:var(--dorado)}
+.portada-nombre{
+  position:relative;font-family:var(--fuente-titulo);font-size:33px;line-height:1.08;
+  margin:6px 0 6px;max-width:76%;
+  background:linear-gradient(180deg,#ffffff 0%,#f2d69b 62%,#d8ae63 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.portada-frase{position:relative;margin:0 0 16px;font-family:var(--fuente-titulo);font-style:italic;font-size:16px;color:var(--tenue);max-width:80%}
+
+.portada-anillo{position:relative;display:flex;align-items:center;justify-content:center;margin:4px 0 14px}
+.portada-anillo svg{width:134px;height:134px;filter:drop-shadow(0 10px 26px rgba(216,174,99,.3))}
+.portada-anillo #anillo-arco{transition:stroke-dashoffset 1.2s cubic-bezier(.22,.9,.3,1)}
+.anillo-texto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.anillo-et{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--dorado)}
+.anillo-cifra{font-family:var(--fuente-titulo);font-size:26px;color:#fff;line-height:1.15;margin-top:3px}
+.anillo-sub{font-size:11px;color:var(--tenue);margin-top:3px}
+
+.portada-pills{position:relative;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--borde-suave);color:var(--tenue);background:rgba(255,255,255,.04)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--tenue);display:inline-block;flex:none}
+.pill.ambar{border-color:rgba(232,178,90,.5);color:var(--ambar)}
+.pill.ambar i{background:var(--ambar);animation:lati 2.4s infinite}
+.pill.rojo{border-color:rgba(232,139,130,.5);color:var(--rojo)}
+.pill.rojo i{background:var(--rojo);animation:lati 2.4s infinite}
+.pill.verde{border-color:rgba(143,208,168,.45);color:var(--verde)}
+.pill.verde i{background:var(--verde)}
+
+.portada-accesos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acceso-g{
+  display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:18px;cursor:pointer;
+  border:1px solid rgba(216,174,99,.26);
+  background:linear-gradient(160deg, rgba(216,174,99,.15), rgba(255,255,255,.03));
+  color:var(--tinta);font-family:var(--fuente-texto);text-align:left;
+  transition:transform .12s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.acceso-g:active{transform:scale(.965)}
+.acceso-g:hover{border-color:rgba(216,174,99,.62);box-shadow:0 10px 24px rgba(216,174,99,.16)}
+.acceso-g svg{width:23px;height:23px;color:var(--dorado-claro);flex:none}
+.acceso-g .t{font-size:14.5px;font-weight:600;line-height:1.15;display:block}
+.acceso-g .n{display:block;font-size:11.5px;color:var(--tenue);font-weight:400;margin-top:2px}
+
+.portada-ritmo{position:relative;display:flex;align-items:flex-end;gap:6px;height:32px;margin-top:16px;opacity:.9}
+.portada-ritmo .rb{
+  flex:1;border-radius:6px 6px 3px 3px;height:var(--h,10%);
+  background:linear-gradient(180deg, rgba(216,174,99,.7), rgba(216,174,99,.1));
+  transform-origin:bottom;animation:crece .7s cubic-bezier(.22,.9,.3,1) both;
+}
+.portada-ritmo .rb.hoy{background:linear-gradient(180deg,#f2d69b,#d8ae63);box-shadow:0 0 16px rgba(216,174,99,.5)}
+
+/* telón de entrada */
+.telon{
+  position:fixed;inset:0;z-index:120;display:grid;place-items:center;align-content:center;gap:14px;
+  background:radial-gradient(circle at 50% 42%, #12304f, #06111f 72%);
+  animation:telon 1.7s ease forwards;pointer-events:none;
+}
+.telon svg{width:84px;height:84px;animation:late 1.7s ease}
+.telon span{font-family:var(--fuente-titulo);font-size:23px;letter-spacing:2.5px;color:var(--dorado-claro);opacity:.9}
+@keyframes telon{0%,55%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes late{0%,100%{transform:scale(1)}45%{transform:scale(1.07)}}

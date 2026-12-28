@@ -293,31 +293,75 @@ function barrita(p) {
   return '<span class="barrita ' + clase + '"><i style="width:' + pct + '%"></i></span>';
 }
 
-function renderVender() {
+function renderPortada() {
   const t = totales('hoy');
   const semana = ventasPorDia(7);
-  const max = Math.max.apply(null, semana.map(function (x) { return x.monto; }).concat([1]));
-  const hoyIdx = semana.length - 1;
-  const barras = semana.map(function (x, i) {
-    const alto = Math.max(8, Math.round((x.monto / max) * 100));
-    return '<div class="barra-col">' +
-      '<div class="barra' + (i === hoyIdx ? ' hoy' : '') + '" style="--alto:' + alto + '%;animation-delay:' + (i * 70) + 'ms"></div>' +
-      '<span>' + esc(x.etiqueta) + '</span>' +
-    '</div>';
-  }).join('');
+  const mejor = Math.max.apply(null, semana.map(function (x) { return x.monto; }).concat([0]));
+  const pct = mejor > 0 ? Math.min(1, t.monto / mejor) : 0;
+  const h = new Date().getHours();
 
-  document.getElementById('resumen-dia').innerHTML =
-    '<div class="hero-luz"></div>' +
-    '<div class="hero-sup"><span class="hero-et">Vendido hoy</span><span class="hero-punto' + (t.ventas ? ' activo' : '') + '"></span></div>' +
-    '<div class="hero-cifra" id="cifra-hoy">' + esc(dinero(0)) + '</div>' +
-    '<div class="hero-fila">' +
-      '<span><b>' + t.ventas + '</b> ventas</span>' +
-      '<span><b>' + t.unidades + '</b> unidades</span>' +
-      '<span><b>' + esc(dinero(t.ganancia)) + '</b> ganancia</span>' +
-    '</div>' +
-    '<div class="grafico">' + barras + '</div>';
+  document.getElementById('saludo').textContent = h < 12 ? 'Buenos días,' : h < 19 ? 'Buenas tardes,' : 'Buenas noches,';
+  document.getElementById('portada-nombre').textContent = estado.ajustes.farmacia || 'Mi farmacia';
 
   contar(document.getElementById('cifra-hoy'), t.monto, dinero);
+
+  const arco = document.getElementById('anillo-arco');
+  if (arco) arco.style.strokeDashoffset = String(Math.round(327 * (1 - pct)));
+  document.getElementById('anillo-sub').textContent = mejor > 0 ? 'Mejor día: ' + dinero(mejor) : 'Primer día';
+
+  const vencidos = estado.productos.filter(function (p) { return numero(p.stock) > 0 && esVencido(p); }).length;
+  const porVencer = estado.productos.filter(function (p) { return numero(p.stock) > 0 && esPorVencer(p); }).length;
+  const pedir = estado.productos.filter(function (p) { return numero(p.stock) <= numero(p.minimo); }).length;
+  const guardia = asignados(hoyISO(), 'guardia')[0];
+
+  const pills = [];
+  if (vencidos) pills.push('<span class="pill rojo"><i></i>' + vencidos + (vencidos === 1 ? ' vencido' : ' vencidos') + '</span>');
+  if (porVencer) pills.push('<span class="pill ambar"><i></i>' + porVencer + ' por vencer</span>');
+  if (pedir) pills.push('<span class="pill ambar"><i></i>' + pedir + ' por pedir</span>');
+  if (guardia) pills.push('<span class="pill verde"><i></i>Guardia: ' + esc(nombreCorto(guardia.nombre)) + '</span>');
+  if (!pills.length) pills.push('<span class="pill verde"><i></i>Todo en orden</span>');
+  document.getElementById('portada-pills').innerHTML = pills.join('');
+
+  const iconos = {
+    vender: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 8.2h14.8l-1.2 11.2a1.8 1.8 0 0 1-1.8 1.6H7.6a1.8 1.8 0 0 1-1.8-1.6L4.6 8.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.8 8.2V6.6a3.2 3.2 0 0 1 6.4 0v1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+    pedido: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="4.6" width="17.2" height="5.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.8 9.8h14.4v8.2a1.6 1.6 0 0 1-1.6 1.6H6.4a1.6 1.6 0 0 1-1.6-1.6V9.8z" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>',
+    vencidos: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.6v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+    turnos: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.8 20.2c0-3.6 3.2-6.2 7.2-6.2s7.2 2.6 7.2 6.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
+  };
+
+  const accesos = [
+    { id: 'acc-vender', t: 'Vender', n: 'al mostrador', icono: iconos.vender },
+    { id: 'acc-pedido', t: 'Pedidos', n: pedir ? pedir + ' por pedir' : 'nada pendiente', icono: iconos.pedido },
+    { id: 'acc-vencidos', t: 'Vencidos', n: (vencidos + porVencer) ? (vencidos + porVencer) + ' en alerta' : 'nada vencido', icono: iconos.vencidos },
+    { id: 'acc-turnos', t: 'Turnos', n: guardia ? 'guardia: ' + nombreCorto(guardia.nombre) : 'sin guardia', icono: iconos.turnos }
+  ];
+
+  document.getElementById('portada-accesos').innerHTML = accesos.map(function (a) {
+    return '<button class="acceso-g" id="' + a.id + '" type="button">' + a.icono +
+      '<span><span class="t">' + esc(a.t) + '</span><span class="n">' + esc(a.n) + '</span></span></button>';
+  }).join('');
+
+  const max = Math.max.apply(null, semana.map(function (x) { return x.monto; }).concat([1]));
+  document.getElementById('portada-ritmo').innerHTML = semana.map(function (x, i) {
+    const alto = Math.max(8, Math.round((x.monto / max) * 100));
+    return '<span class="rb' + (i === semana.length - 1 ? ' hoy' : '') + '" style="--h:' + alto + '%;animation-delay:' + (i * 60) + 'ms"></span>';
+  }).join('');
+
+  const irVender = document.getElementById('acc-vender');
+  if (irVender) irVender.addEventListener('click', function () {
+    const campo = document.getElementById('buscar-venta');
+    if (campo) { campo.scrollIntoView({ behavior: 'smooth', block: 'center' }); campo.focus(); }
+  });
+  const irPedido = document.getElementById('acc-pedido');
+  if (irPedido) irPedido.addEventListener('click', abrirPedido);
+  const irVencidos = document.getElementById('acc-vencidos');
+  if (irVencidos) irVencidos.addEventListener('click', abrirVencidos);
+  const irTurnos = document.getElementById('acc-turnos');
+  if (irTurnos) irTurnos.addEventListener('click', function () { irA('turnos'); });
+}
+
+function renderVender() {
+  renderPortada();
 
   const texto = document.getElementById('buscar-venta').value;
   const lista = estado.productos
